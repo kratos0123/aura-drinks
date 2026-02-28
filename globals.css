@@ -1,0 +1,114 @@
+/* app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Nature Distilled Palette */
+  --cloud-dancer: #F5F0E8;
+  --bark: #2C2416;
+  --moss: #4A6741;
+  --clay: #B8845A;
+  --sage: #8FAB8A;
+  --mist: #C8D8C4;
+  --pebble: #9E9082;
+  --dusk: #6B5B73;
+
+  /* Glass */
+  --glass-bg: rgba(245, 240, 232, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.35);
+  --glass-shadow: rgba(44, 36, 22, 0.08);
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cloud-dancer);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(143, 171, 138, 0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(184, 132, 90, 0.12) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    min-height: 100vh;
+  }
+
+  .font-playfair { font-family: var(--font-playfair), Georgia, serif; }
+  .font-dm-sans  { font-family: var(--font-dm-sans), sans-serif; }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      0 4px 24px var(--glass-shadow),
+      inset 0 1px 0 rgba(255,255,255,0.5);
+    border-radius: 1.5rem;
+  }
+
+  /* Earthy button */
+  .btn-earth {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium
+           bg-[#2C2416] text-[#F5F0E8] transition-all duration-300
+           hover:bg-[#4A6741] hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium
+           border border-[#2C2416]/30 text-[#2C2416] transition-all duration-300
+           hover:bg-[#2C2416]/8 hover:border-[#2C2416]/60;
+  }
+
+  /* Stat bar */
+  .stat-bar-track {
+    @apply w-full h-1.5 rounded-full bg-[#2C2416]/10 overflow-hidden;
+  }
+
+  .stat-bar-fill {
+    @apply h-full rounded-full transition-all duration-1000 ease-out;
+  }
+
+  /* Section heading */
+  .section-eyebrow {
+    @apply text-xs font-medium tracking-[0.2em] uppercase text-[#B8845A];
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  /* Scrollbar styling */
+  .scrollbar-thin::-webkit-scrollbar { width: 4px; height: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--clay); border-radius: 2px; }
+}
+
+/* Flavor slider custom scrollbar */
+.flavor-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.flavor-scroll::-webkit-scrollbar { display: none; }
+
+/* Spline container */
+.spline-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.spline-wrapper canvas {
+  border-radius: inherit;
+}
+
+/* Admin table */
+.admin-table th {
+  @apply text-xs font-semibold tracking-wider uppercase text-[#9E9082] py-3 px-4 text-left;
+}
+.admin-table td {
+  @apply py-3 px-4 border-t border-[#2C2416]/6;
+}
